@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+  <link rel="stylesheet" href="ui.css">
+  <title>Навинатор</title>
+</head>
+  <body>
+    <div class="top_panel">
+      <div class="switcher">
+        <button class="map_btn" id="btn-yandex" onclick="switchMap('yandex')">Яндекс.Карты</button>
+        <button class="map_btn" id="btn-google" onclick="switchMap('google')">Google.Карты</button>
+      </div>
+      <div class="route_controls">
+        <input type="text" id="dest-input" placeholder="Введите адрес" />
+        <button class="btn_action" onclick="buildRoute()">Маршрут</button>
+        <button class="btn_action" onclick="clearRoute()">Сброс</button>
+      </div>
+    </div>
+    <div class="status-text" id="status-msg"></div>
+    <div id="map"></div>
+    
+    <div class="dashboard">
+      <div class="gauge">
+        <div class="gauge-value" id="speed-val">0</div>
+        <div class="gauge-label">км/ч</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-value" id="heading-val" style="color: #4fc3f7;">0°</div>
+        <div class="gauge-label">Курс</div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-value" id="dist-val" style="color: #ffd54f;">—</div>
+        <div class="gauge-label">До цели</div>
+      </div>
+      <div class="zoom-controls">
+        <button class="zoom-btn" onclick="changeZoom(-0.4)">−</button>
+        <span class="zoom-label" id="zoom-val">18.2x</span>
+        <button class="zoom-btn" onclick="changeZoom(0.4)">+</button>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script src="navigator.js"></script>
+  </body>
+</html>
