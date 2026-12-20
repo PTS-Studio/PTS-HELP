@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>АСУ Навигатор</title>
+        <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+        <link rel="stylesheet" href="ui.css" />
+    </head>
+    <body>
+        <div id="map"></div>
+
+        <div class="top_panel">
+            <div class="switcher">
+            <button id="btn-yandex" class="map_btn active" onclick="switchMap('yandex')">Яндекс.Карты</button>
+            <button id="btn-google" class="map_btn" onclick="switchMap('google')">Google.Карты</button>
+            </div>
+
+            <div class="route_controls control-only">
+            <input id="dest-input" type="text" placeholder="Адрес назначения..." />
+            <button class="btn_action" onclick="buildRoute()">Маршрут</button>
+            <button class="btn_action" onclick="clearRoute()">Сброс</button>
+            </div>
+
+            <div class="zoom-controls">
+            <button class="zoom-btn" onclick="changeZoom(-0.4)">−</button>
+            <span id="zoom-val" class="zoom-label">16.5x</span>
+            <button class="zoom-btn" onclick="changeZoom(0.4)">+</button>
+            </div>
+
+            <div class="user-badge" id="user-badge">—</div>
+
+            <button id="toggle-panel-btn" class="btn_action panel-toggle" onclick="toggleRightPanel()">Устройства ❯</button>
+        </div>
+
+        <aside id="right-panel" class="right-panel">
+            <div class="panel-header">
+            <span>Устройства АСУ</span>
+            </div>
+            <div id="device-list" class="device-list"></div>
+            <div class="panel-footer" style="display:flex; flex-direction:column; gap:6px;">
+                <button class="btn_action full-width" onclick="pickUserFile()">Выбрать user.js</button>
+                <button class="btn_action full-width" onclick="pickDevicesFile()">Выбрать devices.js</button>
+                <div id="file-status" class="file-status">Файлы не выбраны</div>
+            </div>
+        </aside>
+
+        <div id="status-msg" class="status-text">Загрузка...</div>
+
+        <div id="dashboard" class="dashboard hidden">
+            <div class="active-device-badge">
+                <div id="active-dev-name" class="dev-title">—</div>
+                <button class="btn-exit" onclick="exitDeviceControl()">← На общую карту</button>
+            </div>
+            <div class="gauge"><div id="speed-val" class="gauge-value">0</div><div class="gauge-label">км/ч</div></div>
+            <div class="gauge"><div id="heading-val" class="gauge-value">0°</div><div class="gauge-label">Курс</div></div>
+            <div class="gauge"><div id="dist-val" class="gauge-value">—</div><div class="gauge-label">До цели</div></div>
+            <div class="controls-hint"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — движение | <kbd>Space</kbd> — тормоз</div>
+        </div>
+
+        <!-- Порядок важен! -->
+        <script src="devices.js"></script>
+        <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+        <script src="js/config.js"></script>
+        <script src="js/access.js"></script>
+        <script src="js/file-picker.js"></script>
+        <script src="js/map-init.js"></script>
+        <script src="js/physics.js"></script>
+        <script src="js/app.js"></script>
+    </body>
+</html>
