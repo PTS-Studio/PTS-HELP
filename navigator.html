@@ -12,20 +12,20 @@
 
         <div class="top_panel">
             <div class="switcher">
-            <button id="btn-yandex" class="map_btn active" onclick="switchMap('yandex')">Яндекс.Карты</button>
-            <button id="btn-google" class="map_btn" onclick="switchMap('google')">Google.Карты</button>
+                <button id="btn-yandex" class="map_btn active" onclick="switchMap('yandex')">Яндекс.Карты</button>
+                <button id="btn-google" class="map_btn" onclick="switchMap('google')">Google.Карты</button>
             </div>
 
             <div class="route_controls control-only">
             <input id="dest-input" type="text" placeholder="Адрес назначения..." />
-            <button class="btn_action" onclick="buildRoute()">Маршрут</button>
-            <button class="btn_action" onclick="clearRoute()">Сброс</button>
+                <button class="btn_action" onclick="buildRoute()">Маршрут</button>
+                <button class="btn_action" onclick="clearRoute()">Сброс</button>
             </div>
 
             <div class="zoom-controls">
-            <button class="zoom-btn" onclick="changeZoom(-0.4)">−</button>
-            <span id="zoom-val" class="zoom-label">16.5x</span>
-            <button class="zoom-btn" onclick="changeZoom(0.4)">+</button>
+                <button class="zoom-btn" onclick="changeZoom(-0.4)">−</button>
+                <span id="zoom-val" class="zoom-label">16.5x</span>
+                <button class="zoom-btn" onclick="changeZoom(0.4)">+</button>
             </div>
 
             <div class="user-badge" id="user-badge">—</div>
@@ -35,12 +35,12 @@
 
         <aside id="right-panel" class="right-panel">
             <div class="panel-header">
-            <span>Устройства АСУ</span>
+                <span>Устройства АСУ</span>
             </div>
             <div id="device-list" class="device-list"></div>
-            <div class="panel-footer" style="display:flex; flex-direction:column; gap:6px;">
-                <button class="btn_action full-width" onclick="pickUserFile()">Выбрать user.js</button>
-                <button class="btn_action full-width" onclick="pickDevicesFile()">Выбрать devices.js</button>
+                <div class="panel-footer" style="display:flex; flex-direction:column; gap:6px;">
+                    <button class="btn_action full-width" onclick="pickUserFile()">Выбрать user.js</button>
+                    <button class="btn_action full-width" onclick="pickDevicesFile()">Выбрать devices.js</button>
                 <div id="file-status" class="file-status">Файлы не выбраны</div>
             </div>
         </aside>
